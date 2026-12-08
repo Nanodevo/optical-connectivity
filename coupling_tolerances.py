@@ -118,15 +118,14 @@ print("variance share - lateral: {:.0%}, tilt: {:.0%}, gap: {:.0%}".format(
     il_lat.var() / tot, il_tlt.var() / tot, il_gap.var() / tot))
 
 # %% [markdown]
-# ## 3 - The manufacturing view: capability, not just yield
+# ## 3 - Process capability of the assembly
 #
 # A yield number says how this batch would do; capability says how much
 # margin the *process* has. Treating IL as the response and the 0.5 dB
 # budget as a one-sided spec limit, the same capability code that
 # judges film uniformity elsewhere in this repository judges the
 # connector assembly here. (IL is right-skewed, so Cpk is read as an
-# engineering indicator rather than a normal-theory probability - the
-# honest caveat a real report would carry.)
+# engineering indicator rather than a normal-theory probability.)
 
 # %%
 import pandas as pd
@@ -185,13 +184,12 @@ print(f"edge-channel extra loss from a 0.10 deg roll at "
 # the quiet reason fiber-to-chip connectivity is a precision-mechanics
 # problem as much as an optical one.
 #
-# ## Takeaway
+# ## Conclusion
 #
-# The loop closes the way connector engineering actually runs: physics
-# gives the sensitivities, the Monte Carlo turns drawing tolerances
-# into an IL distribution, and capability language turns that
-# distribution into a manufacturing decision - here, that concentricity
-# is the tolerance worth paying for, and by how much.
+# The physics gives the sensitivities, the Monte Carlo turns drawing
+# tolerances into an IL distribution, and capability indices turn that
+# distribution into a manufacturing decision: here, that concentricity
+# is the tolerance worth tightening, and by how much.
 #
 # ---
 # *Method note: Gaussian-mode overlap results per Marcuse; SMF-28-like
